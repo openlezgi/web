@@ -1,0 +1,33 @@
+<%- include("../partials/head") %>
+<%- include("../partials/header") %>
+
+<main>
+    <h1>Developer documentation</h1>
+
+    <p>OpenLezgi REST API — Version 1</p>
+
+    <h2>Available endpoints</h2>
+
+    <article class="card">
+        <a href="/api/v1/status">
+            GET /api/v1/status
+        </a>
+        <p>Server status.</p>
+    </article>
+
+    <article class="card">
+        <a href="/api/v1/languages">
+            GET /api/v1/languages
+        </a>
+        <p>Supported languages.</p>
+    </article>
+
+    <article class="card">
+        <a href="/api/v1/languages/lez">
+            GET /api/v1/languages/lez
+        </a>
+        <p>Information about Lezgian.</p>
+    </article>
+</main>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,44 @@
+<%- include("../partials/head") %>
+<%- include("../partials/header") %>
+
+<main>
+    <section class="hero">
+        <p class="eyebrow">OPEN LINGUISTIC INFRASTRUCTURE</p>
+
+        <h1>OpenLezgi</h1>
+        <h2>Лезги чӀал</h2>
+
+        <p>
+            Building an open digital future
+            for the Lezgian language.
+        </p>
+
+        <div class="actions">
+            <a class="button" href="/dictionary">
+                Explore dictionary
+            </a>
+
+            <a class="button secondary" href="/docs">
+                Developer API
+            </a>
+        </div>
+    </section>
+
+    <section>
+        <h2>Languages</h2>
+
+        <div class="grid">
+            <% languages.forEach(language => { %>
+
+                <article class="card">
+                    <h3><%= language.nativeName %></h3>
+                    <p><%= language.name %></p>
+                    <code><%= language.code %></code>
+                </article>
+
+            <% }) %>
+        </div>
+    </section>
+</main>
+
+<%- include("../partials/footer") %>
