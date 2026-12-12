@@ -1,5 +1,10 @@
 import app from "./app.js";
 import { env } from "./config/env.js";
+import {
+    initializeDictionary
+} from "./services/dictionary.service.js";
+
+initializeDictionary();
 
 const server = app.listen(
     env.PORT,

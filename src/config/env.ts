@@ -15,7 +15,14 @@ const schema = z.object({
         "development",
         "production",
         "test"
-    ]).default("development")
+    ]).default("development"),
+
+    DICTIONARY_DATA_PATH: z.string()
+        .default("../OpenLezgi/normalized/lexical/dataset.json"),
+
+    DICTIONARY_ENABLED: z.enum(["true", "false"])
+        .default("false")
+        .transform(value => value === "true"),
 });
 
 export const env = schema.parse(process.env);

@@ -4,8 +4,11 @@ import {
     getLanguages,
     getLanguage
 } from "../services/language.service.js";
+import dictionaryRouter from "./dictionary.api.js";
 
 const router = Router();
+
+router.use("/dictionary", dictionaryRouter);
 
 router.get("/", (req, res) => {
     res.json({

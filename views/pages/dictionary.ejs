@@ -1,18 +1,285 @@
+
 <%- include("../partials/head") %>
 <%- include("../partials/header") %>
 
-<main>
-    <h1>Dictionary</h1>
+<main class="dictionary-page">
 
-    <p>
-        The OpenLezgi dictionary is currently
-        under development.
-    </p>
+    <section class="dictionary-heading">
 
-    <input type="search"
-           placeholder="Search for a word..."
-           aria-label="Search dictionary"
-           disabled>
+        <p class="dictionary-eyebrow">
+            OPEN LINGUISTIC INFRASTRUCTURE
+        </p>
+
+        <h1>Lezgian dictionary.</h1>
+
+        <p>
+            Explore the language, its meanings
+            and regional varieties.
+        </p>
+
+    </section>
+
+    <% if (!available) { %>
+
+        <p>Dictionary temporarily unavailable.</p>
+
+    <% } else { %>
+
+        <form method="GET"
+              action="/dictionary"
+              class="dictionary-search">
+
+            <div class="dictionary-options">
+
+                <select name="field"
+                        aria-label="Search direction">
+
+                    <option value="word"
+                            <%= field === "word"
+                                    ? "selected" : "" %>>
+                        Lezgian → English
+                    </option>
+
+                    <option value="gloss"
+                            <%= field === "gloss"
+                                    ? "selected" : "" %>>
+                        English → Lezgian
+                    </option>
+
+                </select>
+
+                <select name="mode"
+                        aria-label="Search mode">
+
+                    <% for (const [id, name] of [
+                        ["exact", "Exact"],
+                        ["prefix", "Starts with"],
+                        ["contains", "Contains"]
+                    ]) { %>
+
+                        <option value="<%= id %>"
+                                <%= mode === id
+                                        ? "selected" : "" %>>
+                            <%= name %>
+                        </option>
+
+                    <% } %>
+
+                </select>
+
+                <select name="variety"
+                        aria-label="Language variety">
+
+                    <% for (const [id, name] of [
+                        ["", "All varieties"],
+                        ["unspecified", "Unspecified"],
+                        ["lez-quba", "Quba"],
+                        ["lez-mikrakh", "Mikrakh"]
+                    ]) { %>
+
+                        <option value="<%= id %>"
+                                <%= variety === id
+                                        ? "selected" : "" %>>
+                            <%= name %>
+                        </option>
+
+                    <% } %>
+
+                </select>
+
+            </div>
+
+            <div class="dictionary-input">
+
+                <input
+                        type="search"
+                        name="q"
+                        value="<%= query %>"
+                        placeholder="Search dictionary..."
+                        aria-label="Search dictionary"
+                        maxlength="200"
+                        autocomplete="off"
+                        required
+                >
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </div>
+
+        </form>
+
+        <p class="dictionary-notice">
+            Development dataset.
+            Imported observations have not yet
+            been linguistically verified.
+        </p>
+
+        <% if (error) { %>
+
+            <p class="dictionary-error">
+                <%= error %>
+            </p>
+
+        <% } else if (query) { %>
+
+            <div class="dictionary-summary">
+
+                <span>
+                    <%= total %> matching observations
+                </span>
+
+                <span>
+                    <%= elapsedMs.toFixed(2) %> ms
+                </span>
+
+            </div>
+
+            <% if (!results.length) { %>
+
+                <div class="dictionary-empty">
+                    <h3>No matching observations</h3>
+                    <p>
+                        Try another word, variety
+                        or search mode.
+                    </p>
+                </div>
+
+            <% } %>
+
+            <section class="dictionary-results">
+
+                <% for (const result of results) { %>
+
+                    <article class="dictionary-entry">
+
+                        <div class="entry-heading">
+
+                            <h2><%= result.word %></h2>
+
+                            <span>
+                                <%= result.language.varietyId
+                                        ?.replace("lez-", "")
+                                ?? "Unspecified" %>
+                            </span>
+
+                        </div>
+
+                        <% if (result.partOfSpeech) { %>
+
+                            <p class="entry-pos">
+                                <%= result.partOfSpeech %>
+                            </p>
+
+                        <% } %>
+
+                        <p class="entry-gloss">
+
+                            <%= result.glosses
+                                    .map(g => g.text)
+                                    .join(", ") %>
+
+                        </p>
+
+                        <div class="entry-meta">
+
+                            <span>
+                                Source:
+                                <%= result.provenance
+                                        .map(p => p.sourceId)
+                                        .join(", ") %>
+                            </span>
+
+                            <span>
+                                <%= result.status %>
+                            </span>
+
+                        </div>
+
+                        <% if (result.conceptId) { %>
+
+                            <a class="entry-concept"
+                               href="/api/v1/dictionary/concepts/<%= result.conceptId %>">
+
+                                <%= result.conceptId %>
+
+                            </a>
+
+                        <% } %>
+
+                    </article>
+
+                <% } %>
+
+            </section>
+
+            <nav class="dictionary-pagination"
+                 aria-label="Search results pages">
+
+                <% if (previousUrl) { %>
+
+                    <a href="<%= previousUrl %>">
+                        ← Previous
+                    </a>
+
+                <% } else { %>
+
+                    <span>Previous</span>
+
+                <% } %>
+
+                <% if (total > 0 && results.length > 0) { %>
+
+                    <span>
+                        <%= offset + 1 %>–<%=
+                            offset + results.length
+                        %> of <%= total %>
+                    </span>
+
+                <% } %>
+
+                <% if (nextUrl) { %>
+
+                    <a href="<%= nextUrl %>">
+                        Next →
+                    </a>
+
+                <% } else { %>
+
+                    <span>Next</span>
+
+                <% } %>
+
+            </nav>
+
+        <% } %>
+
+        <% if (stats) { %>
+
+            <section class="dictionary-stats">
+
+                <% for (const [value, label] of [
+                    [stats.indexedWords, "Written forms"],
+                    [stats.concepts, "Concepts"],
+                    [stats.candidates, "Candidates"]
+                ]) { %>
+
+                    <div>
+                        <strong>
+                            <%= value.toLocaleString("en-US") %>
+                        </strong>
+                        <span><%= label %></span>
+                    </div>
+
+                <% } %>
+
+            </section>
+
+        <% } %>
+
+    <% } %>
+
 </main>
 
 <%- include("../partials/footer") %>
