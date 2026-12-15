@@ -57,9 +57,19 @@ header {
 }
 
 .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-size: 22px;
     font-weight: 700;
     letter-spacing: -1px;
+}
+
+.logo picture,
+.logo img {
+    display: block;
+    width: 36px;
+    height: 36px;
 }
 
 .nav-links {
