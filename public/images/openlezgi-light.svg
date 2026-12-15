@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">OpenLezgi — Latin O and Cyrillic Л</title>
+  <defs>
+    <mask id="letter-clearance" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <rect width="128" height="128" fill="#fff"/>
+      <path d="M52 106 79 50H90L117 106H102L84.5 68.5 67 106Z" fill="#000" stroke="#000" stroke-width="9" stroke-linejoin="round"/>
+    </mask>
+  </defs>
+  <g fill="#000000">
+    <path id="latin-o" d="M48 16a35 37 0 1 0 0 74a35 37 0 1 0 0-74Zm0 13a22 24 0 1 1 0 48a22 24 0 1 1 0-48Z" fill-rule="evenodd" mask="url(#letter-clearance)"/>
+    <path id="cyrillic-el" d="M52 106 79 50H90L117 106H102L84.5 68.5 67 106Z"/>
+  </g>
+</svg>
