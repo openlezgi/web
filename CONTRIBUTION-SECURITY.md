@@ -29,7 +29,7 @@ Production startup requires real keys, configured database and nonzero proxy hop
 
 ## Remaining external launch checks
 
-Read `CONTRIBUTION-DEPLOYMENT.md`. Actual Cloudflare/Render proxy behavior, fresh Neon database/credentials/roles, rotation of the previously exposed credential, real widget, browser layouts and final public smoke checks remain unverified. Render and Neon are not connected, and the browser access host is unavailable in this session. No production mutation/deployment or public contribution launch has occurred. Do not mark those checks complete based on local tests or GitHub publication.
+Read `CONTRIBUTION-DEPLOYMENT.md`. Actual Cloudflare/Render proxy behavior, fresh Neon database/credentials/roles, rotation of the previously exposed credential, real widget, browser layouts and final public smoke checks remain unverified. Render and Neon are now connected; Render still requires workspace confirmation. New empty staging/production databases have their migrated schema and restricted roles, verified through live connections. Existing development data were not modified. Browser access remains unavailable. No public contribution activation/deployment has occurred. Do not mark those checks complete based on local tests or GitHub publication.
 
 ## Validation
 

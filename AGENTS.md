@@ -65,3 +65,7 @@ Owner authorized completing and launching contributions. `CONTRIBUTION-DEPLOYMEN
 - Local suite: 31 tests passing, TypeScript check/build pass, runtime dependency audit clean. Real widget/mobile/desktop, production role/credential rotation, proxy and final launch smoke checks remain outstanding. No ML datasets, code or experiments changed.
 
 - Staging now uses DEPLOYMENT_ENVIRONMENT=staging, its own database marker, and an exact TURNSTILE_EXPECTED_HOSTNAME with its own widget. Production requires openlezgi.org and the production marker. Read CONNECT-AND-LAUNCH.md for connection/manual steps; it never asks for secrets in chat. Local suite now has32 tests.
+
+## Connected-service preparation
+
+Render and Neon plugins are connected. Neon now has new, separate openlezgi_staging and openlezgi_production databases in the existing project, with migrations001–006 recorded by checksum and independent restricted runtime/export roles. No development rows were copied. Production contains zero contributions. Direct live connections passed TLS/identity/environment/least-privilege startup checks; staging runtime/export privilege-denial checks also passed. No public contribution deployment was activated. Render requires explicit confirmation of My Workspace (openlezgi@gmail.com) before service access. Owner-credential rotation status and real production Turnstile keys remain to be verified. Never log role passwords or connection URLs; keep generated credentials in private runtime storage.
