@@ -9,7 +9,10 @@ import {
 import dictionaryRouter from "./dictionary.api.js";
 import contributionRouter from "./contribution.api.js";
 
+import deploymentProbe from "./deployment-probe.js";
+
 const router = Router();
+router.use(deploymentProbe);
 
 router.use("/dictionary", dictionaryRouter);
 

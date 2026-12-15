@@ -27,6 +27,7 @@ const schema = z.object({
 
     DEPLOYMENT_ENVIRONMENT: z.enum(["production", "staging"]).default("production"),
     TURNSTILE_EXPECTED_HOSTNAME: z.string().trim().regex(/^(?=.{1,253}$)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/).default(TURNSTILE_HOSTNAME),
+    DEPLOYMENT_PROBE_TOKEN: z.preprocess(value => value === "" ? undefined : value, z.string().min(32).optional()),
     DATABASE_URL: z.string().optional(),
     PRODUCTION_DATABASE_NAME: z.string().trim().min(1).optional(),
     PRODUCTION_DATABASE_ROLE: z.string().trim().min(1).optional(),
