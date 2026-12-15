@@ -28,6 +28,26 @@
         </a>
         <p>Information about Lezgian.</p>
     </article>
+    <article class="card">
+        <a href="/api/v1/dictionary/search?q=eye&amp;field=gloss">
+            GET /api/v1/dictionary/search
+        </a>
+        <p>Search NorthEuraLex and IDS by Lezgian word or English gloss. Results include source provenance, original record links and data licenses.</p>
+        <ul>
+            <li><a href="/api/v1/dictionary/search?q=пIуз">Exact Lezgian search with contextual palochka repair</a></li>
+            <li><a href="/api/v1/dictionary/search?q=eye&amp;field=gloss&amp;glossLanguage=en">Reverse English gloss search</a></li>
+            <li><a href="/api/v1/dictionary/search?q=а&amp;mode=contains&amp;variety=lez-quba&amp;limit=2&amp;offset=2">Substring search in Quba, page two</a></li>
+            <li><a href="/api/v1/dictionary/stats">Dictionary statistics and indexed gloss languages</a></li>
+        </ul>
+        <p>Use <code>mode=exact</code>, <code>prefix</code>, or <code>contains</code>. Queries accept up to 200 characters, with 1–200 results per page. The dictionary API returns HTTP 429 when its rate limit is reached.</p>
+    </article>
+
+    <article class="card">
+        <a href="/api/v1/dictionary/sources">
+            GET /api/v1/dictionary/sources
+        </a>
+        <p>Dataset licenses, attribution and source revisions.</p>
+    </article>
 </main>
 
 <%- include("../partials/footer") %>

@@ -1,0 +1,23 @@
+<%- include("../partials/head") %>
+<%- include("../partials/header") %>
+
+<main class="dictionary-page">
+    <h1>Dictionary sources and licensing</h1>
+    <p><a href="/dictionary">Back to dictionary</a></p>
+    <p>The dictionary searches separate source datasets together. Each source keeps its own license. The website software uses the ISC license.</p>
+
+    <% for (const source of sources) { %>
+        <article class="card" id="<%= source.sourceId %>">
+            <h2><%= source.name %></h2>
+            <p><a href="<%= source.citationUrl %>"><%= source.citation %></a></p>
+            <p>Data license <a href="<%= source.licenseUrl %>"><%= source.license %></a></p>
+            <p><%= source.changes %></p>
+            <% if (source.target === "public-sharealike") { %>
+                <p>Credit the source and indicate changes when sharing. Share adaptations under the same license or a compatible license.</p>
+            <% } %>
+            <p><a href="<%= source.sourceUrl %>">Pinned source</a> · <a href="<%= source.licenseEvidenceUrl %>">Licensing evidence</a> · <a href="/dictionary/attribution?source=<%= source.sourceId %>">Full attribution</a></p>
+        </article>
+    <% } %>
+</main>
+
+<%- include("../partials/footer") %>

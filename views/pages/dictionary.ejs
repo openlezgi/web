@@ -37,15 +37,23 @@
                     <option value="word"
                             <%= field === "word"
                                     ? "selected" : "" %>>
-                        Lezgian → English
+                        Lezgian word
                     </option>
 
                     <option value="gloss"
                             <%= field === "gloss"
                                     ? "selected" : "" %>>
-                        English → Lezgian
+                        Gloss → Lezgian
                     </option>
 
+                </select>
+
+                <select name="glossLanguage" aria-label="Gloss language">
+                    <option value="">All gloss languages</option>
+                    <% const languageNames = new Intl.DisplayNames(["en"], { type: "language" }); %>
+                    <% for (const code of glossLanguages) { %>
+                        <option value="<%= code %>" <%= glossLanguage === code ? "selected" : "" %>><%= languageNames.of(code) %></option>
+                    <% } %>
                 </select>
 
                 <select name="mode"
@@ -111,9 +119,12 @@
         </form>
 
         <p class="dictionary-notice">
-            Development dataset.
-            Imported observations have not yet
-            been linguistically verified.
+            <% if (dictionarySources.length) { %>
+                <a href="/dictionary/sources">Dictionary sources and licenses</a>.
+            <% } else { %>
+                Local development dataset.
+            <% } %>
+            Imported entries show their review status. No community-verified entries are currently published.
         </p>
 
         <% if (error) { %>
@@ -184,15 +195,20 @@
 
                         <div class="entry-meta">
 
-                            <span>
-                                Source:
-                                <%= result.provenance
-                                        .map(p => p.sourceId)
-                                        .join(", ") %>
-                            </span>
+                            <% for (const record of result.provenance) { %>
+                                <span>
+                                    <% if (record.source) { %>
+                                        <a href="<%= record.originalSourceUrl %>"><%= record.source.name %></a>
+                                        <%= record.originalRecordId %>
+                                        <a href="<%= record.source.licenseUrl %>"><%= record.source.license %></a>
+                                    <% } else { %>
+                                        <%= record.sourceId %>
+                                    <% } %>
+                                </span>
+                            <% } %>
 
                             <span>
-                                <%= result.status %>
+                                Imported · <%= result.status === "unreviewed" ? "Unverified" : result.status %>
                             </span>
 
                         </div>

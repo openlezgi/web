@@ -1,0 +1,20 @@
+{
+  "specificationVersion": "0.1.0",
+  "target": "public",
+  "generatedAt": "2026-12-15T05:15:34.088Z",
+  "datasetChecksum": "e0f41cee7026f3cb515623cd3a23e9413dc3e440b9c410c5a4299c3f1622e8ff",
+  "totals": {
+    "observations": 4621,
+    "candidates": 6397,
+    "concepts": 1304,
+    "uniqueSearchKeys": 2642
+  },
+  "sources": [
+    {
+      "sourceId": "ids",
+      "sourceVersionId": "ids-a7111dca3597c26a",
+      "license": "CC-BY-4.0",
+      "observations": 4621
+    }
+  ]
+}
