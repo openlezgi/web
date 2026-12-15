@@ -1,0 +1,21 @@
+{
+  "specificationVersion": "0.1.0",
+  "target": "public-sharealike",
+  "license": "CC-BY-SA-4.0",
+  "generatedAt": "2026-12-15T05:15:34.555Z",
+  "datasetChecksum": "251f9e906f4c1bb84d2d713f6bf679cee5d899fa314b72b7bbe3cb321281101a",
+  "totals": {
+    "observations": 1105,
+    "candidates": 1105,
+    "concepts": 990,
+    "uniqueSearchKeys": 969
+  },
+  "sources": [
+    {
+      "sourceId": "northeuralex",
+      "sourceVersionId": "northeuralex-a08f4e0bcf82b295",
+      "license": "CC-BY-SA-4.0",
+      "observations": 1105
+    }
+  ]
+}

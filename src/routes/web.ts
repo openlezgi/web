@@ -5,14 +5,14 @@ import {
 import {
     searchDictionary,
     isDictionaryAvailable,
-    getDictionaryStats
+    getDictionaryStats,
+    getDictionarySources,
+    getGlossLanguages,
+    getDictionaryAttribution,
+    type DictionarySearchResult
 } from "../services/dictionary.service.js";
 
-import { searchSchema } from "./dictionary.api.js";
-
-import type {
-    DictionaryResult
-} from "@openlezgi/data";
+import { dictionaryRateLimit, searchSchema } from "./dictionary.api.js";
 
 const router = Router();
 
@@ -25,7 +25,10 @@ router.get("/", (req, res) => {
 });
 
 
-router.get("/dictionary", (req, res) => {
+router.get("/dictionary", (req, res, next) => {
+    if (req.query.q === undefined) next();
+    else dictionaryRateLimit(req, res, next);
+}, (req, res) => {
 
     const available = isDictionaryAvailable();
 
@@ -47,27 +50,31 @@ router.get("/dictionary", (req, res) => {
         ? req.query.variety
         : "";
 
+    const glossLanguages = getGlossLanguages();
+    const glossLanguage = typeof req.query.glossLanguage === "string" ? req.query.glossLanguage : "";
     const limit = 20;
 
     let offset = 0;
     let total = 0;
     let elapsedMs = 0;
 
-    let results: DictionaryResult[] = [];
+    let results: DictionarySearchResult[] = [];
     let error: string | undefined;
 
-    if (available && query.trim()) {
+    if (available && req.query.q !== undefined && (query.trim() || typeof req.query.q !== "string")) {
 
         const parsed = searchSchema.safeParse({
-            q: query,
-            field,
-            mode,
-            variety: variety || undefined,
+            q: req.query.q,
+            field: req.query.field ?? field,
+            mode: req.query.mode ?? mode,
+            variety: req.query.variety === "" ? undefined : req.query.variety,
+            glossLanguage: req.query.glossLanguage === "" ? undefined : req.query.glossLanguage,
             limit,
             offset: req.query.offset ?? 0
         });
 
-        if (!parsed.success) {
+        if (!parsed.success || (parsed.data.field === "gloss" && parsed.data.glossLanguage &&
+            !glossLanguages.includes(parsed.data.glossLanguage))) {
 
             error = "Invalid search parameters.";
 
@@ -80,6 +87,7 @@ router.get("/dictionary", (req, res) => {
             const response = searchDictionary({
                 query: options.q,
                 field: options.field,
+                glossLanguage: options.glossLanguage,
                 mode: options.mode,
                 varietyId: options.variety,
                 limit: options.limit,
@@ -102,6 +110,8 @@ router.get("/dictionary", (req, res) => {
             offset: String(newOffset)
         });
 
+        if (field === "gloss" && glossLanguage) params.set("glossLanguage", glossLanguage);
+
         if (variety) {
             params.set("variety", variety);
         }
@@ -109,13 +119,16 @@ router.get("/dictionary", (req, res) => {
         return `/dictionary?${params.toString()}`;
     }
 
-    res.status(error ? 400 : 200).render(
+    res.status(!available ? 503 : error ? 400 : 200).render(
         "pages/dictionary",
         {
             title: "Dictionary",
             page: "dictionary",
 
             available,
+            dictionarySources: getDictionarySources(),
+            glossLanguages,
+            glossLanguage,
             query,
             field,
             mode,
@@ -144,6 +157,24 @@ router.get("/dictionary", (req, res) => {
     );
 });
 
+
+router.get("/dictionary/sources", (req, res) => {
+    res.render("pages/dictionary-sources", {
+        title: "Dictionary sources and licensing",
+        page: "dictionary",
+        sources: getDictionarySources()
+    });
+});
+
+router.get("/dictionary/attribution", (req, res) => {
+    const source = typeof req.query.source === "string" ? req.query.source : "northeuralex";
+    const attribution = getDictionaryAttribution(source);
+    if (attribution === undefined) {
+        res.sendStatus(404);
+        return;
+    }
+    res.type("text/plain").send(attribution);
+});
 
 router.get("/translator", (req, res) => {
     res.render("pages/translator", {

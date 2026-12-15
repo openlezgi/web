@@ -17,7 +17,9 @@ router.get("/", (req, res) => {
         endpoints: {
             status: "/api/v1/status",
             languages: "/api/v1/languages",
-            language: "/api/v1/languages/:code"
+            language: "/api/v1/languages/:code",
+            dictionarySearch: "/api/v1/dictionary/search",
+            dictionarySources: "/api/v1/dictionary/sources"
         }
     });
 });

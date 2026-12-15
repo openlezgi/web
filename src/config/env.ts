@@ -17,11 +17,10 @@ const schema = z.object({
         "test"
     ]).default("development"),
 
-    DICTIONARY_DATA_PATH: z.string()
-        .default("../OpenLezgi/normalized/lexical/dataset.json"),
+    DICTIONARY_DATA_PATH: z.string().trim().min(1).optional(),
 
     DICTIONARY_ENABLED: z.enum(["true", "false"])
-        .default("false")
+        .default("true")
         .transform(value => value === "true"),
 });
 

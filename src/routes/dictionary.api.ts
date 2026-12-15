@@ -1,16 +1,28 @@
 
 import { Router } from "express";
+import { rateLimit } from "express-rate-limit";
 import { z } from "zod";
 
 import {
     searchDictionary,
     getDictionaryStats,
+    getDictionarySources,
+    getGlossLanguages,
     getConcept,
     getConceptWords,
     isDictionaryAvailable
 } from "../services/dictionary.service.js";
 
 const router = Router();
+
+export const dictionaryRateLimit = rateLimit({
+    windowMs: 60_000,
+    limit: 300,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    message: { error: { code: "DICTIONARY_RATE_LIMIT", message: "Try again shortly." } }
+});
+
 
 export const searchSchema = z.object({
 
@@ -31,6 +43,8 @@ export const searchSchema = z.object({
         .max(64)
         .optional(),
 
+    glossLanguage: z.string().regex(/^[a-z]{2,3}$/).optional(),
+
     limit: z.coerce.number()
         .int()
         .min(1)
@@ -40,7 +54,7 @@ export const searchSchema = z.object({
     offset: z.coerce.number()
         .int()
         .min(0)
-        .max(100000)
+        .max(10000)
         .default(0),
 
     verified: z.enum([
@@ -48,7 +62,9 @@ export const searchSchema = z.object({
         "false"
     ]).default("false")
         .transform(value => value === "true")
-});
+}).strict();
+
+router.use(dictionaryRateLimit);
 
 router.use((req, res, next) => {
 
@@ -65,6 +81,10 @@ router.use((req, res, next) => {
     }
 
     next();
+});
+
+router.get("/sources", (req, res) => {
+    res.json({ data: getDictionarySources() });
 });
 
 router.get("/stats", (req, res) => {
@@ -94,12 +114,18 @@ router.get("/search", (req, res) => {
     }
 
     const options = parsed.data;
+    if (options.field === "gloss" && options.glossLanguage &&
+        !getGlossLanguages().includes(options.glossLanguage)) {
+        res.status(400).json({ error: { code: "INVALID_SEARCH", message: "Unsupported gloss language" } });
+        return;
+    }
 
     const response = searchDictionary({
         query: options.q,
         languageId: "lez",
         varietyId: options.variety,
         field: options.field,
+        glossLanguage: options.glossLanguage,
         mode: options.mode,
         limit: options.limit,
         offset: options.offset,
@@ -110,6 +136,7 @@ router.get("/search", (req, res) => {
         data: response.results,
         meta: {
             query: response.query,
+            glossLanguage: options.field === "gloss" ? options.glossLanguage : undefined,
             ...response.meta
         }
     });
