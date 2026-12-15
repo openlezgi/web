@@ -12,6 +12,10 @@ function connection(identity = valid, marker = "production") {
 }
 test("production accepts only the declared isolated identity and environment", async () => {
     await verifyProductionDatabase(connection());
+    env.DEPLOYMENT_ENVIRONMENT = "staging";
+    await verifyProductionDatabase(connection(valid,"staging"));
+    await assert.rejects(verifyProductionDatabase(connection()),/marker/);
+    env.DEPLOYMENT_ENVIRONMENT = "production";
     for (const overrides of [{database:"development"},{role:"owner"},{elevated:true},{owns_tables:true},{creates_schema:true}]) {
         await assert.rejects(verifyProductionDatabase(connection({...valid,...overrides})),/isolation/);
     }

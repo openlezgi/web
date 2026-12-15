@@ -253,6 +253,10 @@ test("production startup requires Turnstile and rejects dummy keys", () => {
         let attempt = 0;
         const readConfig = () => import("./src/config/env.ts?attempt=" + (++attempt));
 
+        process.env.TURNSTILE_ENABLED = "true";
+        process.env.TURNSTILE_EXPECTED_HOSTNAME = "staging.openlezgi.org";
+        await assert.rejects(readConfig(), /hostname must be openlezgi.org/);
+        process.env.TURNSTILE_EXPECTED_HOSTNAME = "openlezgi.org";
         process.env.TURNSTILE_ENABLED = "false";
         await assert.rejects(readConfig(), /require Turnstile/);
         process.env.TURNSTILE_ENABLED = "true";
@@ -323,4 +327,19 @@ test("contribution statistics have a request budget", async () => {
         const response = await localFetch(origin + "/api/v1/contributions/stats");
         assert.equal(response.status,i<60?200:429); await response.body?.cancel();
     }
+});
+
+
+test("staging verifies its exact hostname without weakening production", async () => {
+    const { env } = await import("../src/config/env.js");
+    const { verifyTurnstile } = await import("../src/services/turnstile.service.js");
+    const before = env.TURNSTILE_EXPECTED_HOSTNAME;
+    env.DEPLOYMENT_ENVIRONMENT = "staging";
+    env.TURNSTILE_EXPECTED_HOSTNAME = "staging.openlezgi.org";
+    try {
+        siteverifyResponse = () => Response.json(validChallenge);
+        assert.equal(await verifyTurnstile("stage-token"),"invalid");
+        siteverifyResponse = () => Response.json({...validChallenge,hostname:"staging.openlezgi.org"});
+        assert.equal(await verifyTurnstile("stage-token"),"valid");
+    } finally { env.TURNSTILE_EXPECTED_HOSTNAME = before;env.DEPLOYMENT_ENVIRONMENT = "production"; }
 });

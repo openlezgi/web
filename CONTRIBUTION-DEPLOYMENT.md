@@ -20,7 +20,7 @@ Production build: `npm ci --include=dev && npm run build && npm prune --omit=dev
 1. In Neon, create a clean production database/branch without cloning development submissions. Keep development and staging separate. Retain the owner/migration credential outside the web service. Confirm the previously disclosed credential is rotated/revoked without copying it into chat or logs. If it is still shared with development, update the development secret securely as part of rotation.
 2. Run `npm run db:migrate` with the owner URL supplied privately as `MIGRATION_DATABASE_URL`. The runner locks migrations and verifies checksums; it never uses DATABASE_URL as a fallback. Migrations 001–006 add contributions, sessions, token uniqueness, shared rate counters, the environment marker, canonical reverse-pair uniqueness, test flags and the approved-only export view. On an existing database, inspect conflicting pairs before applying 005; do not delete them blindly.
 3. Review and execute `operations/production-roles.sql` as the migration owner in the new database. Runtime and export roles start NOLOGIN, have no elevated role memberships, and do not own tables. Configure their independent credentials through Neon's secure role flow and enable LOGIN. Ensure CONNECT is limited to the intended database, subject to provider-managed databases/roles. Keep migration ownership separate. Do not grant neon_superuser or schema CREATE.
-4. Set a staging database marker to `staging` and production marker to `production`. Production runtime startup verifies current database, role, privileges, the production marker and migration columns. It requires `sslmode=verify-full`. A staging dry run using production mode can use an isolated database marked production only if it is explicitly designated as a disposable production rehearsal; never point it to the development database.
+4. Set a staging database marker to `staging` and production marker to `production`. Set DEPLOYMENT_ENVIRONMENT accordingly; it defaults to production. Startup verifies current database, role, privileges, the matching environment marker and migration columns, with sslmode=verify-full. Staging may set TURNSTILE_EXPECTED_HOSTNAME to its exact real hostname and use an independently configured widget; production requires openlezgi.org. Never point staging at the production or development database.
 5. The `openlezgi_export` role reads only `community_export_records`; it cannot read sessions, pending/rejected text, token digests or test submissions. Set EXPORT_DATABASE_URL privately for local `npm run corpus:export`. Confirm nonempty approved-only output/checksums using isolated synthetic data; do not submit test sentences into the public corpus.
 
 ## Render configuration
@@ -30,6 +30,8 @@ Prepare these values in the existing service. Keep feature flags false until the
 | Setting | Value |
 |---|---|
 | NODE_ENV | production |
+| DEPLOYMENT_ENVIRONMENT | production (staging only on the separate rehearsal service/database) |
+| TURNSTILE_EXPECTED_HOSTNAME | openlezgi.org (exact separate hostname for staging) |
 | NODE_VERSION | 24.14.0 |
 | HOST | 0.0.0.0 |
 | DICTIONARY_ENABLED | true |

@@ -3,7 +3,6 @@ import { env } from "../config/env.js";
 import { z } from "zod";
 import {
     TURNSTILE_ACTION,
-    TURNSTILE_HOSTNAME,
     TURNSTILE_ORIGIN
 } from "../config/contributions.js";
 
@@ -91,7 +90,7 @@ export async function verifyTurnstile(
 
         if (env.NODE_ENV === "production") {
 
-            if (result.hostname !== TURNSTILE_HOSTNAME) {
+            if (result.hostname !== env.TURNSTILE_EXPECTED_HOSTNAME) {
                 return "invalid";
             }
 

@@ -33,6 +33,6 @@ Read `CONTRIBUTION-DEPLOYMENT.md`. Actual Cloudflare/Render proxy behavior, fres
 
 ## Validation
 
-`npm test` (31 tests), `npm run check`, `npm run build`. `npm audit --omit=dev` reports zero known runtime vulnerabilities at assessment time; this does not establish application security. All checks must remain green after subsequent milestones.
+`npm test` (32 tests), `npm run check`, `npm run build`. `npm audit --omit=dev` reports zero known runtime vulnerabilities at assessment time; this does not establish application security. All checks must remain green after subsequent milestones.
 
 Sources: [Express proxy trust](https://expressjs.com/guide/behind-proxies/) explains different-length path risks; [express-session](https://expressjs.com/en/resources/middleware/session/) documents secure cookies, proxy handling and session expiry behavior.

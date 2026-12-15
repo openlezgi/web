@@ -24,7 +24,7 @@ export async function verifyProductionDatabase(database: Pick<Pool, "query">): P
         throw new Error("Production database identity or role isolation check failed.");
     }
     const marker = await database.query<{ name: string }>("SELECT name FROM deployment_environment WHERE singleton=TRUE");
-    if (marker.rows[0]?.name !== "production") {
+    if (marker.rows[0]?.name !== env.DEPLOYMENT_ENVIRONMENT) {
         throw new Error("Production database environment marker is missing.");
     }
     // Check migration availability and grants without reading contribution text.

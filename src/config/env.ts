@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { z } from "zod";
 import { parseTrustedProxyCidrs } from "./proxy.js";
-import { isTurnstileTestKey } from "./contributions.js";
+import { TURNSTILE_HOSTNAME, isTurnstileTestKey } from "./contributions.js";
 
 const schema = z.object({
     PORT: z.coerce.number()
@@ -25,6 +25,8 @@ const schema = z.object({
         .default("true")
         .transform(value => value === "true"),
 
+    DEPLOYMENT_ENVIRONMENT: z.enum(["production", "staging"]).default("production"),
+    TURNSTILE_EXPECTED_HOSTNAME: z.string().trim().regex(/^(?=.{1,253}$)[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/).default(TURNSTILE_HOSTNAME),
     DATABASE_URL: z.string().optional(),
     PRODUCTION_DATABASE_NAME: z.string().trim().min(1).optional(),
     PRODUCTION_DATABASE_ROLE: z.string().trim().min(1).optional(),
@@ -101,6 +103,10 @@ if (
 }
 
 if (env.NODE_ENV === "production" && env.TURNSTILE_ENABLED) {
+    if (env.DEPLOYMENT_ENVIRONMENT === "production" && env.TURNSTILE_EXPECTED_HOSTNAME !== TURNSTILE_HOSTNAME) {
+        throw new Error("Production Turnstile hostname must be openlezgi.org.");
+    }
+
 
     if (
         isTurnstileTestKey(env.TURNSTILE_SITE_KEY) ||
