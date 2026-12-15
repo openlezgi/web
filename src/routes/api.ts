@@ -1,14 +1,22 @@
 
+import { env } from "../config/env.js";
+import { checkDatabase } from "../database/index.js";
 import { Router } from "express";
 import {
     getLanguages,
     getLanguage
 } from "../services/language.service.js";
 import dictionaryRouter from "./dictionary.api.js";
+import contributionRouter from "./contribution.api.js";
+
+import deploymentProbe from "./deployment-probe.js";
 
 const router = Router();
+router.use(deploymentProbe);
 
 router.use("/dictionary", dictionaryRouter);
+
+router.use("/contributions", contributionRouter);
 
 router.get("/", (req, res) => {
     res.json({
@@ -22,6 +30,16 @@ router.get("/", (req, res) => {
             dictionarySources: "/api/v1/dictionary/sources"
         }
     });
+});
+
+router.get("/health", async (req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    try {
+        if (env.CONTRIBUTIONS_ENABLED) await checkDatabase();
+        res.json({ status: "ready" });
+    } catch {
+        res.status(503).json({ status: "unavailable" });
+    }
 });
 
 router.get("/status", (req, res) => {

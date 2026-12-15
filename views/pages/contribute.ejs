@@ -1,0 +1,251 @@
+
+<%- include("../partials/head") %>
+<%- include("../partials/header") %>
+
+<main class="contribute-page">
+
+    <section class="contribute-heading">
+
+        <p class="eyebrow">
+            COMMUNITY CONTRIBUTIONS
+        </p>
+
+        <h1>Help build the future of Lezgian.</h1>
+
+        <p>
+            Every sentence matters. Contribute your
+            linguistic knowledge to help us build
+            better dictionaries, translation systems
+            and language technologies.
+        </p>
+
+    </section>
+
+    <% if (available) { %>
+
+        <section class="contribution-stats">
+
+            <div>
+                <strong id="total-contributions">—</strong>
+                <span>Contributions received</span>
+            </div>
+
+            <div>
+                <strong id="approved-contributions">—</strong>
+                <span>Verified contributions</span>
+            </div>
+
+        </section>
+
+        <form
+            id="contribution-form"
+            class="contribution-form"
+            data-consent-version="<%= consentVersion %>"
+        >
+
+            <div class="contribution-languages">
+
+                <div>
+                    <label for="source-language">
+                        Source language
+                    </label>
+
+                    <select id="source-language">
+                        <option value="ru">Русский</option>
+                        <option value="lez">Лезги чӀал</option>
+                        <option value="az">Azərbaycan dili</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+
+                <button
+                    type="button"
+                    id="swap-languages"
+                    class="swap-button"
+                    aria-label="Swap languages and text"
+                >
+                    ⇄
+                </button>
+
+                <div>
+                    <label for="target-language">
+                        Target language
+                    </label>
+
+                    <select id="target-language">
+                        <option value="lez">Лезги чӀал</option>
+                        <option value="ru">Русский</option>
+                        <option value="az">Azərbaycan dili</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="contribution-editors">
+
+                <div class="contribution-editor">
+
+                    <label for="source-text">
+                        Original sentence
+                    </label>
+
+                    <textarea
+                        id="source-text"
+                        maxlength="1000"
+                        placeholder="Write an original sentence..."
+                        required
+                    ></textarea>
+
+                    <span
+                        class="character-count"
+                        id="source-count"
+                    >0 / 1000</span>
+
+                </div>
+
+                <div class="contribution-editor">
+
+                    <label for="target-text">
+                        Translation
+                    </label>
+
+                    <textarea
+                        id="target-text"
+                        maxlength="1000"
+                        placeholder="Write your translation..."
+                        required
+                    ></textarea>
+
+                    <span
+                        class="character-count"
+                        id="target-count"
+                    >0 / 1000</span>
+
+                </div>
+
+            </div>
+
+            <div class="contribution-dialect">
+
+                <label for="dialect">
+                    Lezgian dialect (optional)
+                </label>
+
+                <input id="dialect" type="text" maxlength="64"
+                       placeholder="Dialect or region, if known" autocomplete="off">
+                <p class="muted">Optional; moderators will review this description.</p>
+
+            </div>
+
+            <section class="contribution-consent">
+
+                <h2>Contribution terms</h2>
+                <p>Read our <a href="/contribute/terms">contribution terms</a> and
+                    <a href="/privacy">privacy policy</a> before submitting.
+                    Please contribute your own translations rather than machine-generated text.</p>
+
+                <p>
+                    Only submit text you have the right
+                    to contribute. Do not include private
+                    information or copyrighted material
+                    without sufficient permission.
+                </p>
+
+                <label class="consent-checkbox">
+
+                    <input
+                        type="checkbox"
+                        id="rights-confirmed"
+                        required
+                    >
+
+                    <span><%= rightsText %></span>
+
+                </label>
+
+                <label class="consent-checkbox">
+
+                    <input
+                        type="checkbox"
+                        id="training-consent"
+                        required
+                    >
+
+                    <span><%= consentText %></span>
+
+                </label>
+
+                <a
+                    class="license-link"
+                    href="https://creativecommons.org/publicdomain/zero/1.0/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Read the CC0 1.0 terms ↗
+                </a>
+
+            </section>
+
+            <% if (turnstile) { %>
+                <div>
+                    <div
+                        id="contribution-turnstile"
+                        data-site-key="<%= turnstile.siteKey %>"
+                        data-action="<%= turnstile.action %>"
+                    ></div>
+                    <p id="turnstile-status" role="status">Loading security check…</p>
+                </div>
+            <% } %>
+
+            <div class="contribution-submit">
+
+                <p>
+                    Submissions are reviewed before
+                    inclusion in our public datasets.
+                </p>
+
+                <button
+                    type="submit"
+                    id="submit-contribution"
+                    class="button"
+                    disabled
+                >
+                    Submit contribution
+                </button>
+
+            </div>
+
+            <div
+                id="contribution-message"
+                role="status"
+                aria-live="polite"
+                hidden
+            ></div>
+
+        </form>
+
+        <% if (turnstile) { %>
+            <script src="<%= turnstile.scriptUrl %>" defer></script>
+        <% } %>
+        <script src="/js/contribute.js" defer></script>
+
+    <% } else { %>
+
+        <div class="card">
+
+            <h2>Coming soon</h2>
+
+            <p>
+                Our community contribution platform
+                is currently under development.
+            </p>
+
+        </div>
+
+    <% } %>
+
+</main>
+
+<%- include("../partials/footer") %>
+

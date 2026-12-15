@@ -2,6 +2,7 @@
 /dist/
 /logs/
 /storage/
+/exports/
 
 .env
 .env.*

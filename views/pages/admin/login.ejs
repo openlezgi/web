@@ -1,0 +1,64 @@
+
+<%- include("../../partials/head") %>
+<%- include("../../partials/header") %>
+
+<main class="admin-login">
+
+    <p class="eyebrow">
+        OPENLEZGI ADMINISTRATION
+    </p>
+
+    <h1>Administrator login</h1>
+
+    <p>
+        Access the OpenLezgi moderation platform.
+    </p>
+
+    <% if (error) { %>
+
+        <div class="card" role="alert">
+            <%= error %>
+        </div>
+
+    <% } %>
+
+    <form method="POST" action="/admin/login">
+
+        <input
+            type="hidden"
+            name="_csrf"
+            value="<%= csrfToken %>"
+        >
+
+        <label for="username">Username</label>
+
+        <input
+            id="username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            maxlength="128"
+            required
+        >
+
+        <label for="password">Password</label>
+
+        <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            maxlength="256"
+            required
+        >
+
+        <button type="submit" class="button">
+            Sign in
+        </button>
+
+    </form>
+
+</main>
+
+<%- include("../../partials/footer") %>
+

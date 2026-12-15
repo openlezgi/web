@@ -43,8 +43,6 @@ export function errorHandler(
         return;
     }
 
-    console.error(error);
-
     const candidate = (
         error as { status?: number } | null
     )?.status;
@@ -57,9 +55,15 @@ export function errorHandler(
             ? candidate
             : 500;
 
+    if (status >= 500) {
+        console.error("Request failed", { method: req.method, status });
+    }
+
     const message = status >= 500
         ? "Internal server error"
-        : "Invalid request";
+        : status === 413
+            ? "Request body is too large."
+            : "Invalid request";
 
     if (isAPI(req)) {
         res.status(status).json({

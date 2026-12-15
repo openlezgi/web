@@ -14,6 +14,17 @@ import {
 
 import { dictionaryRateLimit, searchSchema } from "./dictionary.api.js";
 
+import { env } from "../config/env.js";
+import { database } from "../database/index.js";
+
+import {
+    CONSENT_VERSION,
+    RIGHTS_TEXT,
+    CONSENT_TEXT,
+    TURNSTILE_ACTION,
+    TURNSTILE_ORIGIN
+} from "../config/contributions.js";
+
 const router = Router();
 
 router.get("/", (req, res) => {
@@ -188,6 +199,36 @@ router.get("/docs", (req, res) => {
     res.render("pages/docs", {
         title: "Documentation",
         page: "docs"
+    });
+});
+
+router.get("/privacy", (req, res) => {
+    res.render("pages/privacy", { title: "Privacy", page: "privacy" });
+});
+router.get("/contribute/terms", (req, res) => {
+    res.render("pages/contribution-terms", { title: "Contribution terms", page: "contribution-terms" });
+});
+
+router.get("/contribute", (req, res) => {
+
+    res.render("pages/contribute", {
+        title: "Contribute",
+        page: "contribute",
+
+        available:
+            env.CONTRIBUTIONS_ENABLED &&
+            database !== null,
+
+        consentVersion: CONSENT_VERSION,
+        rightsText: RIGHTS_TEXT,
+        consentText: CONSENT_TEXT,
+        turnstile: env.TURNSTILE_ENABLED
+            ? {
+                siteKey: env.TURNSTILE_SITE_KEY,
+                action: TURNSTILE_ACTION,
+                scriptUrl: `${TURNSTILE_ORIGIN}/turnstile/v0/api.js?render=explicit`
+            }
+            : null
     });
 });
 

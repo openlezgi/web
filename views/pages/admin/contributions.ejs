@@ -1,0 +1,231 @@
+
+<%- include("../../partials/head") %>
+<%- include("../../partials/header") %>
+
+<main class="admin-page">
+
+    <section class="admin-heading">
+
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h1>Contributions</h1>
+
+            <p>
+                Review community submissions and
+                maintain dataset quality.
+            </p>
+        </div>
+
+        <form method="POST" action="/admin/logout">
+
+            <input
+                type="hidden"
+                name="_csrf"
+                value="<%= csrfToken %>"
+            >
+
+            <button class="button secondary">
+                Sign out
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="admin-stats">
+
+        <% for (const key of [
+            "pending",
+            "approved",
+            "rejected"
+        ]) { %>
+
+            <div class="card">
+                <strong><%= stats[key] %></strong>
+                <span><%= key %></span>
+            </div>
+
+        <% } %>
+
+    </section>
+
+    <nav class="admin-filters">
+
+        <% for (const key of [
+            "pending",
+            "approved",
+            "rejected"
+        ]) { %>
+
+            <a
+                href="/admin/contributions?status=<%= key %>"
+                class="button <%= status === key
+                    ? ""
+                    : "secondary" %>"
+            >
+                <%= key %>
+            </a>
+
+        <% } %>
+
+    </nav>
+
+    <% if (contributions.length === 0) { %>
+
+        <div class="card">
+            <p>No contributions in this category.</p>
+        </div>
+
+    <% } %>
+
+    <% for (const entry of contributions) { %>
+
+        <article class="card moderation-entry">
+
+            <div class="moderation-meta">
+
+                <strong>
+                    <%= entry.sourceLanguage.toUpperCase() %>
+                    →
+                    <%= entry.targetLanguage.toUpperCase() %>
+                </strong>
+
+                <span>
+                    <%= new Date(
+                        entry.createdAt
+                    ).toLocaleString() %>
+                </span>
+
+            </div>
+
+            <div class="moderation-texts">
+
+                <div>
+                    <label>Source</label>
+                    <p><%= entry.sourceText %></p>
+                </div>
+
+                <div>
+                    <label>Translation</label>
+                    <p><%= entry.targetText %></p>
+                </div>
+
+            </div>
+
+            <% if (
+                entry.sourceText !== entry.normalizedSource ||
+                entry.targetText !== entry.normalizedTarget
+            ) { %>
+
+                <details>
+                    <summary>Normalized text</summary>
+
+                    <p><%= entry.normalizedSource %></p>
+                    <p><%= entry.normalizedTarget %></p>
+                </details>
+
+            <% } %>
+
+            <div class="moderation-meta">
+
+                <span>
+                    Dialect:
+                    <%= entry.dialect || "Unspecified" %>
+                </span>
+
+                <span>
+                    <%= entry.license %>
+                    · Consent v<%= entry.consentVersion %>
+                </span>
+
+            </div>
+
+            <% if (entry.status === "pending") { %>
+
+                <form
+                    class="moderation-form"
+                    method="POST"
+                    action="/admin/contributions/<%= entry.id %>/review"
+                >
+
+                    <input
+                        type="hidden"
+                        name="_csrf"
+                        value="<%= csrfToken %>"
+                    >
+
+                    <textarea
+                        name="notes"
+                        maxlength="1000"
+                        placeholder="Review notes (optional)"
+                    ></textarea>
+
+                    <div class="moderation-actions">
+
+                        <button
+                            class="button secondary"
+                            name="decision"
+                            value="rejected"
+                        >
+                            Reject
+                        </button>
+
+                        <button
+                            class="button"
+                            name="decision"
+                            value="approved"
+                        >
+                            Approve
+                        </button>
+
+                    </div>
+
+                </form>
+
+            <% } else { %>
+
+                <p>
+                    Status: <%= entry.status %>
+                </p>
+
+                <% if (entry.reviewNotes) { %>
+                    <p><%= entry.reviewNotes %></p>
+                <% } %>
+
+            <% } %>
+
+        </article>
+
+    <% } %>
+
+    <nav class="dictionary-pagination">
+
+        <% if (offset > 0) { %>
+
+            <a href="/admin/contributions?status=<%= status %>&offset=<%= Math.max(0, offset - limit) %>">
+                ← Previous
+            </a>
+
+        <% } %>
+
+        <span>
+            <%= contributions.length %> displayed
+            · <%= stats[status] %> total
+        </span>
+
+        <% if (
+            offset + limit < stats[status]
+        ) { %>
+
+            <a href="/admin/contributions?status=<%= status %>&offset=<%= offset + limit %>">
+                Next →
+            </a>
+
+        <% } %>
+
+    </nav>
+
+</main>
+
+<%- include("../../partials/footer") %>
+
