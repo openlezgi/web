@@ -1,0 +1,21 @@
+<%- include("../partials/head") %>
+<%- include("../partials/header") %>
+<main>
+    <p class="eyebrow">OPENLEZGI · UPDATED 15 DECEMBER 2026</p>
+    <h1>Privacy</h1>
+    <p>OpenLezgi is maintained by Huseyn Gaflanov. Please keep personal information out of language contributions.</p>
+    <h2>Contributions</h2>
+    <p>We store the original and normalized texts, language pair, optional dialect description, contribution ID, timestamps, moderation status and notes, and the rights/consent version and wording you accepted. Public approved datasets contain linguistic text and source identifiers. Pending and rejected submissions are not included in public corpus exports. The public submission endpoint does not list submitted texts.</p>
+    <p>No contributor account, name or email is required. We do not add your IP address to the contribution record. Text itself can identify someone: do not submit names linked to private facts, addresses, contact details or private conversations.</p>
+    <h2>Security checks and technical data</h2>
+    <p>Cloudflare Turnstile processes network and browser signals to prevent abuse, including IP address and browser information. See <a href="https://www.cloudflare.com/turnstile-privacy-policy/">Cloudflare's Turnstile privacy policy</a>. Our server verifies the challenge with Cloudflare. We store a SHA-256 digest of a successfully used real token to prevent reuse, alongside the contribution; we do not store the raw token.</p>
+    <p>Rate limiting processes client network addresses. Production counters store a keyed hash, not the raw address, with a reset time. Expired counters are removed in bounded batches during later traffic, so deletion is not immediate on expiry. Hosting and security providers may separately process addresses and request metadata.</p>
+    <p>Administrator login uses an HttpOnly, Secure, SameSite=Strict session cookie scoped to /admin, with server-side PostgreSQL session storage. Authenticated access expires at most eight hours after login. Ordinary contribution submission does not require this cookie.</p>
+    <h2>Providers and analytics</h2>
+    <p>The website uses Render for hosting, Neon for PostgreSQL and Cloudflare for network protection and Turnstile. These services may process data outside your country under their own policies. Other public pages may load Umami analytics; contribution, privacy, terms and administration pages do not load that analytics script.</p>
+    <h2>Retention and requests</h2>
+    <p>Approved contributions and their consent/provenance records are intended as lasting language resources. Pending or rejected records and security token digests are retained for moderation, duplicate handling and abuse investigation; there is currently no fixed automatic deletion schedule for these records. Server-side sessions and rate counters have expiry controls. Provider logs and backups have their own retention schedules.</p>
+    <p>You may request access, correction or removal of identifiable material, subject to applicable law. Use the maintainer's <a href="mailto:openlezgi@gmail.com">openlezgi@gmail.com</a> for private concerns. Non-sensitive problems can be reported through <a href="https://github.com/openlezgi/web/issues/new">the project issue tracker</a>. Do not put private information in public issues. Removal from our active datasets cannot guarantee deletion from previously redistributed copies or trained models.</p>
+    <p>Community text uses CC0 as explained in the <a href="/contribute/terms">contribution terms</a>. Imported dictionary data retain their <a href="/dictionary/sources">source-specific licenses</a>; website software licensing is separate.</p>
+</main>
+<%- include("../partials/footer") %>

@@ -387,3 +387,400 @@ footer {
         font-size: 22px;
     }
 }
+
+
+/* OpenLezgi Contributions */
+
+.contribute-page {
+    max-width: 900px;
+    margin-inline: auto;
+}
+
+.contribute-heading {
+    margin: 32px 0 40px;
+}
+
+.contribute-heading h1 {
+    font-size: clamp(36px, 7vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.055em;
+    margin: 16px 0;
+}
+
+.contribution-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    margin-bottom: 32px;
+    border-block: 1px solid var(--border);
+}
+
+.contribution-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.contribution-stats strong {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+}
+
+.contribution-stats span {
+    font-size: 13px;
+    color: var(--secondary);
+}
+
+.contribution-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contribution-form label {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.contribution-languages {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 12px;
+}
+
+.contribution-languages > div,
+.contribution-dialect {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contribution-form select,
+.contribution-form input[type="text"],
+.contribution-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--foreground);
+    font: inherit;
+}
+
+.contribution-form select {
+    cursor: pointer;
+}
+
+.swap-button {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--foreground);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.contribution-editors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.contribution-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.contribution-editor textarea {
+    min-height: 200px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.character-count {
+    text-align: right;
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+.contribution-dialect {
+    max-width: 360px;
+}
+
+.contribution-consent {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.contribution-consent h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+    letter-spacing: -0.03em;
+}
+
+.consent-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.consent-checkbox input {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin: 3px 0 0;
+    flex-shrink: 0;
+    accent-color: var(--foreground);
+}
+
+.license-link {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 12px;
+    text-decoration: underline;
+}
+
+.contribution-submit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.contribution-submit p {
+    font-size: 12px;
+}
+
+.contribution-submit button {
+    flex-shrink: 0;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.contribution-submit button:disabled,
+.contribution-form button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#contribution-message {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+#contribution-message[data-type="success"] {
+    border-color: #398c62;
+}
+
+#contribution-message[data-type="error"] {
+    border-color: #b94a48;
+}
+
+@media (max-width: 600px) {
+
+    .contribute-heading {
+        margin-top: 0;
+    }
+
+    .contribution-editors {
+        grid-template-columns: 1fr;
+    }
+
+    .contribution-editor textarea {
+        min-height: 150px;
+    }
+
+    .contribution-submit {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contribution-consent {
+        padding: 16px;
+    }
+
+    .contribution-languages {
+        gap: 6px;
+    }
+
+    .contribution-languages select {
+        padding: 12px 6px;
+    }
+}
+
+
+/* OpenLezgi Administration */
+
+.admin-login {
+    max-width: 440px;
+}
+
+.admin-login form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.admin-login label {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.admin-page {
+    max-width: 1000px;
+}
+
+.admin-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.admin-heading h1,
+.admin-login h1 {
+    font-size: clamp(32px, 6vw, 56px);
+    letter-spacing: -0.05em;
+    margin: 12px 0;
+}
+
+.admin-page button,
+.admin-login button {
+    border: 1px solid var(--border);
+    font: inherit;
+    cursor: pointer;
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.admin-stats .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-stats strong {
+    font-size: 32px;
+    letter-spacing: -0.04em;
+}
+
+.admin-stats span,
+.admin-filters a {
+    text-transform: capitalize;
+}
+
+.admin-stats span {
+    font-size: 13px;
+    color: var(--secondary);
+}
+
+.admin-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.moderation-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.moderation-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+.moderation-texts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.moderation-texts > div {
+    min-width: 0;
+    background: var(--surface);
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.moderation-texts label {
+    font-size: 12px;
+    color: var(--secondary);
+}
+
+.moderation-texts p {
+    color: var(--foreground);
+    font-size: 18px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 0;
+}
+
+.moderation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.moderation-form textarea {
+    width: 100%;
+    min-height: 70px;
+    resize: vertical;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--foreground);
+    font: inherit;
+    padding: 12px;
+}
+
+.moderation-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+@media (max-width: 600px) {
+
+    .moderation-texts {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-stats .card {
+        padding: 12px;
+    }
+
+    .admin-stats strong {
+        font-size: 24px;
+    }
+
+    .admin-heading {
+        align-items: flex-start;
+    }
+}

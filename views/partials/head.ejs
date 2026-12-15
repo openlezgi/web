@@ -17,6 +17,8 @@
 
     <link rel="stylesheet" href="/css/main.css">
 
+    <% if (!["contribute", "admin", "privacy", "contribution-terms"].includes(page)) { %>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="5effdbef-003e-491e-b29a-5ddb838256e2"></script>
+    <% } %>
 </head>
 <body>
