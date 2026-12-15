@@ -1,3 +1,5 @@
+> Launch status: active at https://openlezgi.org/contribute. See AGENTS.md for verified live checks and the remaining human widget/layout check. Administrator secrets are in the local ignored .env.production-admin file, not this document.
+
 # Connect the deployment services, or finish manually
 
 ## Connect services to this assistant
@@ -11,7 +13,7 @@ Reference: https://help.openai.com/en/articles/20001494-connecting-and-managing-
 
 ## Manual preparation
 
-The tested release is PR https://github.com/openlezgi/web/pull/4, with local checkout `~/Code/OpenLezgiWeb-contribution-release`. CI passes. It is currently a draft; the production main branch does not yet include it. Keep feature flags false while preparing credentials and database.
+The tested release is PR https://github.com/openlezgi/web/pull/4, with local checkout `~/Code/OpenLezgiWeb-contribution-release`. CI and33 local tests pass. PR4 is now merged and deployed; the contribution platform is active. These instructions remain as the provisioning/recovery reference. Keep feature flags false while preparing credentials and database.
 
 ### 1. Create a clean Neon production database
 

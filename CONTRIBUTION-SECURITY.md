@@ -27,12 +27,14 @@ Production startup requires real keys, configured database and nonzero proxy hop
 - Test records are explicitly excluded from the approved-only export view. Nonempty export tests verify consent/review filtering, normalized palochka, reverse deduplication and checksums. Export publication uses a temporary directory followed by rename.
 - Privacy and CC0 contribution terms are public routes with contact openlezgi@gmail.com. Policy/contribution/admin pages omit analytics. Software, imported dictionary and community licenses remain separate.
 
-## Remaining external launch checks
+## Live activation and remaining human checks
 
-Read `CONTRIBUTION-DEPLOYMENT.md`. Actual Cloudflare/Render proxy behavior, fresh Neon database/credentials/roles, rotation of the previously exposed credential, real widget, browser layouts and final public smoke checks remain unverified. Render and Neon are now connected; Render still requires workspace confirmation. New empty staging/production databases have their migrated schema and restricted roles, verified through live connections. Existing development data were not modified. Browser access remains unavailable. No public contribution activation/deployment has occurred. Do not mark those checks complete based on local tests or GitHub publication.
+PR4 deployed and contribution/admin flags are active. Read the launch record in AGENTS.md. Production uses the new empty isolated database and restricted roles, owner-credential rotation was confirmed by the owner, proxy spoofing checks passed on both canonical/direct-origin paths, real Siteverify rejected invalid challenges without an insert, and real HTTPS administrator sessions/CSRF/logout worked. The temporary probe is disabled. Production had zero contribution records after checks.
+
+A separate live staging database exercised submission/moderation with stubbed Siteverify and a nonempty restricted export; its fixture is marked test and excluded from export. No test fixture was inserted into production. A human-completed valid widget submission and current mobile/desktop visual confirmation remain outstanding; browser access was unavailable. Do not claim these checks passed.
 
 ## Validation
 
-`npm test` (32 tests), `npm run check`, `npm run build`. `npm audit --omit=dev` reports zero known runtime vulnerabilities at assessment time; this does not establish application security. All checks must remain green after subsequent milestones.
+`npm test` (33 tests), `npm run check`, `npm run build`. `npm audit --omit=dev` reports zero known runtime vulnerabilities at assessment time; this does not establish application security. All checks must remain green after subsequent milestones.
 
 Sources: [Express proxy trust](https://expressjs.com/guide/behind-proxies/) explains different-length path risks; [express-session](https://expressjs.com/en/resources/middleware/session/) documents secure cookies, proxy handling and session expiry behavior.
