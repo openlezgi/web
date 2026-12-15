@@ -60,16 +60,31 @@ header {
     display: inline-flex;
     align-items: center;
     gap: 10px;
+    line-height: 1;
     font-size: 22px;
     font-weight: 700;
     letter-spacing: -1px;
 }
 
-.logo picture,
 .logo img {
     display: block;
+    flex: 0 0 36px;
     width: 36px;
     height: 36px;
+}
+
+.logo .logo-dark {
+    display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    .logo .logo-light {
+        display: none;
+    }
+
+    .logo .logo-dark {
+        display: block;
+    }
 }
 
 .nav-links {
