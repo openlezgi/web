@@ -90,7 +90,12 @@ export async function verifyTurnstile(
 
         if (env.NODE_ENV === "production") {
 
-            if (result.hostname !== env.TURNSTILE_EXPECTED_HOSTNAME) {
+            // Both exact first-party names are valid during the canonical-domain
+            // migration. Staging continues to require its configured hostname.
+            const allowedHostnames = env.DEPLOYMENT_ENVIRONMENT === "production"
+                ? ["openlezgi.org", "www.openlezgi.org"]
+                : [env.TURNSTILE_EXPECTED_HOSTNAME];
+            if (!result.hostname || !allowedHostnames.includes(result.hostname)) {
                 return "invalid";
             }
 

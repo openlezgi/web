@@ -245,6 +245,22 @@ test("accepts at most one contribution if Siteverify approves the same token twi
     assert.equal(await countContributions(), start + 1);
 });
 
+test("production Turnstile accepts both first-party domains and rejects lookalikes", async () => {
+    const { verifyTurnstile } = await import("../src/services/turnstile.service.js");
+    try {
+        for (const hostname of ["openlezgi.org", "www.openlezgi.org"]) {
+            siteverifyResponse = () => Response.json({ ...validChallenge, hostname });
+            assert.equal(await verifyTurnstile("hostname-fixture"), "valid");
+        }
+        for (const hostname of ["evil.openlezgi.org", "www.openlezgi.org.example.com", "example.com"]) {
+            siteverifyResponse = () => Response.json({ ...validChallenge, hostname });
+            assert.equal(await verifyTurnstile("hostname-fixture"), "invalid");
+        }
+    } finally {
+        siteverifyResponse = () => Response.json(validChallenge);
+    }
+});
+
 test("production startup requires Turnstile and rejects dummy keys", () => {
     execFileSync(process.execPath, [
         "--import", "tsx", "--input-type=module", "-e",
